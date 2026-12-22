@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<!--
+  PostHerd — "coming soon" page for postherd.co.uk (hosted on GitHub Pages)
+
+  CONTENTS
+    §1 Page details ............ line 19   (title, description, icons, social share image)
+    §2 Look and feel ........... line 37   (colours, fonts, layout; all styling lives here)
+    §3 Page content ............ line 166  (logo, headline, Renamer teaser, contact, footer)
+
+  Notes in plain words:
+  - One self-contained page. No cookies, no tracking, no analytics, no outside fonts,
+    so nothing is sent anywhere when someone visits.
+  - The collie picture is tiny (64 x 64 pixels). The browser blows it up with
+    "pixelated" scaling, so the pixel art stays sharp at any size.
+  - To change the text, edit §3 only.
+-->
+<html lang="en-GB">
+<head>
+<!-- ═══ §1 Page details ═══ -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PostHerd — tools for video editors, coming soon</title>
+<meta name="description" content="PostHerd makes tools for video editors. First up: PostHerd Renamer for Adobe Premiere Pro, coming to Adobe Exchange in early 2027.">
+<meta name="theme-color" content="#123A2C">
+<link rel="icon" type="image/png" href="assets/favicon-48.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<!-- What link previews show on social media and in messages -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://postherd.co.uk/">
+<meta property="og:title" content="PostHerd — coming soon">
+<meta property="og:description" content="Tools for video editors. First up: PostHerd Renamer for Adobe Premiere Pro, early 2027.">
+<meta property="og:image" content="https://postherd.co.uk/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- ═══ §2 Look and feel ═══ -->
+<style>
+  /* The palette, taken from the pixel-art icon */
+  :root {
+    --green-dark: #123A2C;
+    --green: #164534;
+    --green-light: #2A7457;
+    --ink: #0D0E13;
+    --cream: #F6F2E8;
+    --cream-dim: #C9C2B3;
+    --orange: #F2B06C;
+    --orange-pale: #FFE2B0;
+    --shadow: #07080A;
+  }
+
+  * { box-sizing: border-box; }
+
+  /* Whole page: dark green with a fine checker dither, like the icon's badge */
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    background: var(--green) url("assets/dither.png") repeat;
+    background-size: 6px 6px;
+    image-rendering: pixelated;
+    color: var(--cream);
+    font-family: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 48px 20px 24px;
+  }
+
+  /* The collie: scaled from 64 px with sharp pixels */
+  .collie {
+    width: min(320px, 70vw);
+    height: auto;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    filter: drop-shadow(6px 6px 0 rgba(7, 8, 10, 0.45));
+  }
+
+  h1 {
+    margin: 20px 0 4px;
+    font-size: clamp(2.6rem, 8vw, 4rem);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    line-height: 1.05;
+    /* hard pixel-style shadow instead of a soft blur */
+    text-shadow: 4px 4px 0 var(--shadow);
+  }
+
+  .tagline {
+    margin: 0;
+    font-size: clamp(1.1rem, 3.5vw, 1.35rem);
+    color: var(--cream-dim);
+  }
+  .tagline strong { color: var(--orange); font-weight: 700; }
+
+  /* The Renamer teaser card, with a chunky pixel frame */
+  .card {
+    margin: 36px 0 0;
+    max-width: 460px;
+    width: 100%;
+    background: var(--green-dark);
+    border: 4px solid var(--shadow);
+    box-shadow: 6px 6px 0 var(--shadow), inset 0 4px 0 var(--green-light);
+    padding: 22px 24px 24px;
+  }
+  .card h2 {
+    margin: 0 0 6px;
+    font-size: 1.3rem;
+    color: var(--orange-pale);
+  }
+  .card p { margin: 0; color: var(--cream); }
+  .badge {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 4px 10px;
+    background: var(--orange);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: clamp(0.78rem, 3.4vw, 0.9rem);
+    white-space: nowrap;
+    box-shadow: 3px 3px 0 var(--shadow);
+  }
+
+  /* Contact */
+  .contact { margin-top: 36px; }
+  .contact p { margin: 0 0 12px; color: var(--cream-dim); }
+  .button {
+    display: inline-block;
+    padding: 12px 22px;
+    background: var(--cream);
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+    border: 4px solid var(--shadow);
+    box-shadow: 5px 5px 0 var(--shadow);
+    transition: transform 80ms, box-shadow 80ms;
+  }
+  .button:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--shadow); }
+  .button:active { transform: translate(5px, 5px); box-shadow: 0 0 0 var(--shadow); }
+  .button:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
+
+  footer {
+    text-align: center;
+    padding: 24px 20px 32px;
+    font-size: 0.8rem;
+    color: var(--cream-dim);
+    opacity: 0.85;
+  }
+  footer p { margin: 2px 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .button { transition: none; }
+  }
+</style>
+</head>
+
+<body>
+<!-- ═══ §3 Page content ═══ -->
+<main>
+  <img class="collie" src="assets/postherd-collie.png" width="64" height="64"
+       alt="PostHerd logo: a black and white pixel-art collie sitting on a filmstrip">
+
+  <h1>PostHerd</h1>
+  <p class="tagline">Tools for video editors. <strong>Coming soon.</strong></p>
+
+  <section class="card" aria-labelledby="renamer">
+    <h2 id="renamer">PostHerd Renamer</h2>
+    <p>Rename clips in Premiere Pro, with a preview.</p>
+    <span class="badge">Coming to Adobe Exchange · early 2027</span>
+  </section>
+
+  <section class="contact">
+    <p>Contact me if you want to know more</p>
+    <a class="button" href="mailto:postherd@gmail.com">postherd@gmail.com</a>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 PostHerd</p>
+  <p>Adobe and Premiere Pro are trademarks of Adobe. PostHerd is not made or endorsed by Adobe.</p>
+</footer>
+</body>
+</html>
